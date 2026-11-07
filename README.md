@@ -21,7 +21,7 @@ A new project arrives and has to be split across your team. Who has room during 
 Staffing Board is a planning tool for the one person who hands out the work. You enter projects from the project's point of view, and it answers from each person's: everyone's load, week by week, with the item's dates highlighted. There is no account and no server, and your data stays in your browser.
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="Creating a project, then assigning each item to someone with a low load" width="100%">
+  <a href="https://terryting991.github.io/staffing-board/"><img src="docs/images/demo.gif" alt="Captioned walkthrough: see closing projects, split a new project into items, assign each one to someone with room, then check the team and the week" width="100%"></a>
 </p>
 
 ## How it works

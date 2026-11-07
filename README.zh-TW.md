@@ -17,7 +17,7 @@ Staffing Board 是給負責分配工作的那個人用的規劃工具。你用�
 介面目前只有英文版。
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="建立專案，再把每個項次指派給負載較低的人" width="100%">
+  <a href="https://terryting991.github.io/staffing-board/"><img src="docs/images/demo.gif" alt="附字幕的操作示範：查看快結案的專案、把新專案拆成項次、分配給有空的人，再查看團隊和本週工作" width="100%"></a>
 </p>
 
 ## 使用流程
