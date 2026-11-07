@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Staffing Board</title>
+  <meta name="description" content="Split projects into dated items and assign each one by comparing everyone's load over those dates. Runs in your browser with no account.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div class="brand"><img src="./favicon.svg" alt="" width="28" height="28"><h1>Staffing Board</h1></div>
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-view="plan" aria-selected="false">Items</button>
+        <button role="tab" data-view="assign" aria-selected="false">Assign</button>
+        <button role="tab" data-view="load" aria-selected="false">Team load</button>
+        <button role="tab" data-view="week" aria-selected="false">Weekly</button>
+        <button role="tab" data-view="closed" aria-selected="false">Closed projects</button>
+        <button role="tab" data-view="data" aria-selected="false">Team &amp; data</button>
+      </div>
+    </div>
+    <div id="banner" class="notes" hidden></div>
+
+    <section id="view-overview" class="sheet">
+      <div class="row spread"><h2>Overview</h2><span class="row"><span id="overviewCount" class="muted"></span><button class="btn" id="toggleNew">New project</button></span></div>
+        <form id="newProject" class="row" hidden novalidate>
+          <label class="field new-name">Project name<input type="text" id="npName" required maxlength="200"></label>
+          <label class="field">Start<input type="text" class="date-input" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" id="npStart" required></label>
+          <label class="field">End<input type="text" class="date-input" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" id="npEnd" required></label>
+          <label class="field">Split into items<input type="number" id="npCount" class="count-input" min="1" max="200" value="7" required></label>
+          <button class="btn primary" type="submit">Create</button>
+        </form>
+      <div id="overviewList"></div>
+    </section>
+
+    <section id="view-plan" class="plan" hidden>
+      <div class="sheet">
+        <div class="row spread">
+          <h2>Projects and items</h2>
+          <span id="projectActions" class="row"></span>
+        </div>
+        <div class="project-bar"><div id="planPickerSlot" class="slot"><div class="field project-picker" id="projectPicker">
+          <span id="projectSelectLabel">Project</span>
+          <button type="button" id="projectButton" class="picker-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="projectSelectLabel projectButton"></button>
+          <div id="projectPanel" class="picker-panel" hidden>
+            <input type="text" id="projectSearch" placeholder="Find a project" aria-label="Find a project" autocomplete="off">
+            <div id="projectList" class="picker-list" role="listbox" aria-label="Projects"></div>
+          </div>
+        </div></div><div id="projectFields" class="row"></div></div>
+        <div id="itemsWrap"></div>
+      </div>
+    </section>
+
+    <section id="view-assign" class="sheet" hidden>
+      <div class="project-bar"><div id="assignPickerSlot" class="slot"></div><label class="field item-pick">Item<select id="itemSelect"></select></label></div>
+      <div id="candWrap" class="cand"></div>
+    </section>
+
+    <section id="view-load" class="sheet" hidden></section>
+
+    <section id="view-week" class="week-cols" hidden></section>
+
+    <section id="view-closed" class="sheet" hidden>
+      <div class="row spread">
+        <div><h2>Closed projects</h2><div class="hint">Closed work is kept here and no longer counts toward anyone's load.</div></div>
+        <label class="field">Find a project<input type="text" id="closedFilter" maxlength="200"></label>
+      </div>
+      <div id="closedList"></div>
+    </section>
+
+    <section id="view-data" class="data-rows" hidden>
+      <div class="sheet">
+        <div class="row spread"><h2>Team</h2><span class="muted num" id="memberCount"></span></div>
+        <form id="addMembers" class="stack tight">
+          <label class="field" for="memberNames">Add people, one per line. You can paste a whole list.</label>
+          <textarea id="memberNames" rows="3"></textarea>
+          <div><button class="btn primary" type="submit">Add</button></div>
+        </form>
+        <div id="memberList" class="stack"></div>
+      </div>
+      <div class="sheet">
+        <h2>Backup and import</h2>
+        <div class="hint">Your data lives only in this browser. Download a backup regularly, and to move to another computer.</div>
+        <div class="row">
+          <button class="btn primary" id="saveJson">Download backup</button>
+          <button class="btn" id="copyJson">Copy backup JSON</button>
+        </div>
+        <label class="field" for="importJson">Paste a backup here, or choose a file. Importing replaces all current data.</label>
+        <textarea id="importJson" class="mono-area" rows="5" spellcheck="false"></textarea>
+        <div class="row">
+          <button class="btn" id="doImport">Import</button>
+          <label class="btn file-button">Choose file<input type="file" id="importFile" class="visually-hidden" accept="application/json,.json"></label>
+          <button class="btn" id="loadExample">Load example data</button>
+          <button class="btn danger" id="clearAll">Clear all data</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="pageNotes" class="notes" hidden></div>
+
+    <footer class="foot">
+      <span>Your data stays in this browser. Nothing is uploaded.</span>
+      <a href="https://github.com/TerryTing991/staffing-board">Source on GitHub</a>
+    </footer>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <noscript>Staffing Board needs JavaScript to run.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

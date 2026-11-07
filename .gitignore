@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Backups hold real names and plans. Never commit them.
+staffing-board-backup*.json
+*backup*.json
